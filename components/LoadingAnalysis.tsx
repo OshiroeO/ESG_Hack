@@ -1,61 +1,92 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const STEPS = [
-  { label: "ดึงข้อมูลรายงานความยั่งยืน", duration: 600 },
-  { label: "โหลดงบการเงินและ 56-1 One Report", duration: 700 },
-  { label: "ตรวจสอบฐานข้อมูลข่าวและสื่อ", duration: 650 },
-  { label: "วิเคราะห์ความสอดคล้องของ ESG claims", duration: 800 },
-  { label: "คำนวณ Inconsistency Score", duration: 500 },
-  { label: "จัดเตรียมรายงานผล", duration: 350 },
-];
+import type { JobStep } from "@/lib/mockDb";
 
 interface LoadingAnalysisProps {
   company: string;
   ticker: string;
   onComplete: () => void;
+  /** Real job steps จาก API — ถ้าส่งมาจะใช้แทน fake timer */
+  steps?: JobStep[];
+  progress?: number;
 }
+
+// Fallback: fake step labels เผื่อไม่มี steps จาก API
+const FALLBACK_STEPS = [
+  "ดึงข้อมูลรายงานความยั่งยืน",
+  "โหลดงบการเงินและ 56-1 One Report",
+  "ตรวจสอบฐานข้อมูลข่าวและสื่อ",
+  "วิเคราะห์ความสอดคล้องของ ESG claims",
+  "คำนวณ Inconsistency Score",
+  "จัดเตรียมรายงานผล",
+];
+const FALLBACK_DURATIONS = [600, 700, 650, 800, 500, 350];
 
 export default function LoadingAnalysis({
   company,
   ticker,
   onComplete,
+  steps: externalSteps,
+  progress: externalProgress,
 }: LoadingAnalysisProps) {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [completedSteps, setCompletedSteps] = useState<number[]>([]);
-  const [progress, setProgress] = useState(0);
+  // ── Fake-timer mode (fallback เมื่อไม่มี externalSteps) ──────────────────
+  const [fakeStep, setFakeStep] = useState(0);
+  const [fakeDone, setFakeDone] = useState<number[]>([]);
+  const [fakeProgress, setFakeProgress] = useState(0);
 
   useEffect(() => {
+    if (externalSteps) return; // ใช้ real mode แทน
+
     let stepIndex = 0;
     let elapsed = 0;
-    const total = STEPS.reduce((sum, s) => sum + s.duration, 0);
+    const total = FALLBACK_DURATIONS.reduce((s, d) => s + d, 0);
 
     const runStep = () => {
-      if (stepIndex >= STEPS.length) {
-        setProgress(100);
+      if (stepIndex >= FALLBACK_STEPS.length) {
+        setFakeProgress(100);
         setTimeout(onComplete, 400);
         return;
       }
-      setCurrentStep(stepIndex);
-      const stepDuration = STEPS[stepIndex].duration;
-
-      const interval = setInterval(() => {
+      setFakeStep(stepIndex);
+      const dur = FALLBACK_DURATIONS[stepIndex];
+      const iv = setInterval(() => {
         elapsed += 50;
-        setProgress(Math.min((elapsed / total) * 100, 98));
+        setFakeProgress(Math.min((elapsed / total) * 100, 98));
       }, 50);
-
       setTimeout(() => {
-        clearInterval(interval);
-        setCompletedSteps((prev) => [...prev, stepIndex]);
+        clearInterval(iv);
+        setFakeDone((prev) => [...prev, stepIndex]);
         stepIndex++;
         runStep();
-      }, stepDuration);
+      }, dur);
     };
-
     runStep();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalSteps]);
+
+  // ── Real mode: เมื่อ externalSteps ทุกตัว done ────────────────────────────
+  useEffect(() => {
+    if (!externalSteps) return;
+    const allDone = externalSteps.every((s) => s.status === "done");
+    if (allDone) {
+      setTimeout(onComplete, 500);
+    }
+  }, [externalSteps, onComplete]);
+
+  // ── Render ────────────────────────────────────────────────────────────────
+  const displaySteps = externalSteps
+    ? externalSteps
+    : FALLBACK_STEPS.map((label, i) => ({
+        label,
+        status: (
+          fakeDone.includes(i) ? "done"
+          : fakeStep === i ? "active"
+          : "pending"
+        ) as JobStep["status"],
+      }));
+
+  const displayProgress = externalSteps ? (externalProgress ?? 0) : fakeProgress;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 flex items-center justify-center p-6">
@@ -79,22 +110,22 @@ export default function LoadingAnalysis({
           <div className="flex justify-between items-center mb-2">
             <span className="text-xs font-medium text-slate-400">Progress</span>
             <span className="text-xs font-mono font-bold text-indigo-400">
-              {Math.round(progress)}%
+              {Math.round(displayProgress)}%
             </span>
           </div>
           <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-150 ease-linear"
-              style={{ width: `${progress}%` }}
+              className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-300 ease-linear"
+              style={{ width: `${displayProgress}%` }}
             />
           </div>
         </div>
 
         {/* Steps */}
         <div className="space-y-2.5">
-          {STEPS.map((step, idx) => {
-            const isDone = completedSteps.includes(idx);
-            const isActive = currentStep === idx && !isDone;
+          {displaySteps.map((step, idx) => {
+            const isDone = step.status === "done";
+            const isActive = step.status === "active";
 
             return (
               <div
@@ -107,21 +138,10 @@ export default function LoadingAnalysis({
                     : "bg-slate-900/30 border-slate-800/30"
                 }`}
               >
-                {/* Icon */}
                 <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
                   {isDone ? (
-                    <svg
-                      className="w-5 h-5 text-emerald-400"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2.5}
-                        d="M5 13l4 4L19 7"
-                      />
+                    <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                     </svg>
                   ) : isActive ? (
                     <div className="w-4 h-4 rounded-full border-2 border-indigo-400 border-t-transparent animate-spin" />
@@ -129,16 +149,9 @@ export default function LoadingAnalysis({
                     <div className="w-2 h-2 rounded-full bg-slate-700" />
                   )}
                 </div>
-                {/* Label */}
-                <span
-                  className={`text-sm font-medium transition-colors ${
-                    isDone
-                      ? "text-emerald-400"
-                      : isActive
-                      ? "text-white"
-                      : "text-slate-600"
-                  }`}
-                >
+                <span className={`text-sm font-medium transition-colors ${
+                  isDone ? "text-emerald-400" : isActive ? "text-white" : "text-slate-600"
+                }`}>
                   {step.label}
                 </span>
                 {isActive && (
