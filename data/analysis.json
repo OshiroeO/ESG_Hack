@@ -1,0 +1,363 @@
+[
+  {
+    "ticker": "GPE",
+    "company": "GreenPath Energy",
+    "sector": "Energy",
+    "overallScore": 74,
+    "claims": [
+      {
+        "id": "gpe-c1",
+        "text": "บริษัทตั้งเป้าลดการปล่อยก๊าซเรือนกระจก 30% ภายในปี 2025",
+        "category": "Environmental",
+        "verdict": "contradicted",
+        "score": 82,
+        "evidence": [
+          {
+            "description": "รายงานล่าสุดแสดงการปล่อย GHG เพิ่มขึ้น 12% เมื่อเทียบกับปีฐาน 2020 ตามข้อมูลงบการเงินรวม",
+            "source": "56-1 One Report 2024, หน้า 42",
+            "type": "financial"
+          },
+          {
+            "description": "ข่าวจากสื่อธุรกิจระบุบริษัทเปิดโรงไฟฟ้าถ่านหินใหม่เมื่อต้นปี 2024 เพิ่มกำลังผลิต 800 MW",
+            "source": "Bloomberg Energy Report, มีนาคม 2024",
+            "type": "news"
+          }
+        ]
+      },
+      {
+        "id": "gpe-c2",
+        "text": "พลังงานหมุนเวียนคิดเป็น 60% ของพอร์ตโฟลิโอการผลิตไฟฟ้าของบริษัท",
+        "category": "Environmental",
+        "verdict": "contradicted",
+        "score": 76,
+        "evidence": [
+          {
+            "description": "งบการเงินปี 2023 แสดงสัดส่วนรายได้จากพลังงานหมุนเวียนอยู่ที่ 31% เท่านั้น",
+            "source": "Annual Report 2023, หน้า 18",
+            "type": "financial"
+          },
+          {
+            "description": "Capex ด้านพลังงานฟอสซิลยังคงสูงกว่าพลังงานหมุนเวียน 2.3 เท่า ในปีงบประมาณล่าสุด",
+            "source": "หมายเหตุประกอบงบการเงิน 2023, ข้อ 14",
+            "type": "financial"
+          }
+        ]
+      },
+      {
+        "id": "gpe-c3",
+        "text": "บริษัทได้รับการรับรอง ISO 14001 ครบทุกสาขาการดำเนินงาน",
+        "category": "Environmental",
+        "verdict": "no_evidence",
+        "score": 55,
+        "evidence": [
+          {
+            "description": "พบใบรับรอง ISO 14001 เฉพาะสำนักงานใหญ่และโรงงาน 2 แห่งจากทั้งหมด 7 แห่ง",
+            "source": "Sustainability Report 2023, หน้า 67",
+            "type": "report"
+          }
+        ]
+      },
+      {
+        "id": "gpe-c4",
+        "text": "โครงการฝึกอบรมพนักงานด้านความปลอดภัยครอบคลุม 100% ของบุคลากรทั่วประเทศ",
+        "category": "Social",
+        "verdict": "no_evidence",
+        "score": 48,
+        "evidence": [
+          {
+            "description": "รายงานระบุว่าโปรแกรม Safety Training ครอบคลุมพนักงาน 87% ณ สิ้นปี 2023",
+            "source": "HR Sustainability Disclosure 2023, หน้า 31",
+            "type": "report"
+          }
+        ]
+      },
+      {
+        "id": "gpe-c5",
+        "text": "คณะกรรมการบริษัทมีสัดส่วนกรรมการอิสระไม่ต่ำกว่า 50%",
+        "category": "Governance",
+        "verdict": "supported",
+        "score": 18,
+        "evidence": [
+          {
+            "description": "คณะกรรมการประกอบด้วยกรรมการอิสระ 7 จาก 12 คน (58.3%) ตามรายชื่อที่ยื่นต่อ ก.ล.ต.",
+            "source": "แบบ 56-1 One Report 2024, หน้า 5",
+            "type": "report"
+          }
+        ]
+      },
+      {
+        "id": "gpe-c6",
+        "text": "บริษัทไม่มีประวัติการละเมิดกฎหมายสิ่งแวดล้อมในช่วง 5 ปีที่ผ่านมา",
+        "category": "Environmental",
+        "verdict": "contradicted",
+        "score": 91,
+        "evidence": [
+          {
+            "description": "พบบันทึกการถูกปรับจากกรมควบคุมมลพิษ 3 ครั้ง ในปี 2021, 2022 และ 2023 รวมมูลค่า 4.2 ล้านบาท",
+            "source": "ฐานข้อมูลกรมควบคุมมลพิษ 2021-2023",
+            "type": "news"
+          },
+          {
+            "description": "ข่าวการร้องเรียนของชุมชนรอบโรงงานจังหวัดระยอง เรื่องน้ำเสียปนเปื้อน ปี 2022",
+            "source": "ไทยรัฐออนไลน์ มิถุนายน 2022",
+            "type": "news"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ticker": "NMC",
+    "company": "NovaMine Corp",
+    "sector": "Materials",
+    "overallScore": 61,
+    "claims": [
+      {
+        "id": "nmc-c1",
+        "text": "กระบวนการทำเหมืองของบริษัทใช้น้ำหมุนเวียน 80% ลดการใช้น้ำจืดจากธรรมชาติ",
+        "category": "Environmental",
+        "verdict": "no_evidence",
+        "score": 58,
+        "evidence": [
+          {
+            "description": "รายงานความยั่งยืนระบุตัวเลข Water Recycling Rate 80% แต่ไม่มีข้อมูลการตรวจสอบจากบุคคลที่สาม",
+            "source": "Sustainability Report 2023, หน้า 24",
+            "type": "report"
+          },
+          {
+            "description": "ไม่พบการรับรองจากหน่วยงานอิสระในเอกสารที่เผยแพร่ต่อสาธารณะ",
+            "source": "การสืบค้นเอกสาร SEC และ SET Disclosure 2024",
+            "type": "financial"
+          }
+        ]
+      },
+      {
+        "id": "nmc-c2",
+        "text": "บริษัทลงทุนไม่น้อยกว่า 200 ล้านบาทในโครงการฟื้นฟูพื้นที่เหมืองในปี 2023",
+        "category": "Environmental",
+        "verdict": "supported",
+        "score": 22,
+        "evidence": [
+          {
+            "description": "หมายเหตุประกอบงบการเงินแสดงรายจ่าย Mine Rehabilitation 218 ล้านบาท ตรงกับคำกล่าวอ้าง",
+            "source": "งบการเงิน 2023, หมายเหตุข้อ 19",
+            "type": "financial"
+          }
+        ]
+      },
+      {
+        "id": "nmc-c3",
+        "text": "อัตราการบาดเจ็บจากอุบัติเหตุในการทำงาน (TRIR) ลดลง 40% ในช่วง 3 ปีที่ผ่านมา",
+        "category": "Social",
+        "verdict": "contradicted",
+        "score": 69,
+        "evidence": [
+          {
+            "description": "ข้อมูล TRIR จาก Sustainability Report ย้อนหลัง 3 ปี แสดงการลดลงเพียง 18% ไม่ใช่ 40%",
+            "source": "Sustainability Report 2021-2023, ตาราง Safety KPI",
+            "type": "report"
+          }
+        ]
+      },
+      {
+        "id": "nmc-c4",
+        "text": "โครงสร้างค่าตอบแทนผู้บริหารระดับสูงผูกโยงกับเป้าหมาย ESG อย่างน้อย 20%",
+        "category": "Governance",
+        "verdict": "no_evidence",
+        "score": 53,
+        "evidence": [
+          {
+            "description": "นโยบายค่าตอบแทนในรายงานประจำปีกล่าวถึงการผูกโยงกับ ESG แต่ไม่ระบุสัดส่วนที่ชัดเจน",
+            "source": "Annual Report 2023, หน้า 78",
+            "type": "report"
+          }
+        ]
+      },
+      {
+        "id": "nmc-c5",
+        "text": "บริษัทมีนโยบาย Zero Deforestation สำหรับการดำเนินงานและห่วงโซ่อุปทาน",
+        "category": "Environmental",
+        "verdict": "contradicted",
+        "score": 72,
+        "evidence": [
+          {
+            "description": "รายงานข่าวระบุการขยายพื้นที่เหมืองในปี 2023 ทับซ้อนพื้นที่ป่าสงวนบางส่วน 340 ไร่",
+            "source": "Greenpeace Thailand Report มีนาคม 2024",
+            "type": "news"
+          },
+          {
+            "description": "การยื่นขออนุญาตใช้พื้นที่กับกรมป่าไม้ ปี 2023 ระบุการโค่นต้นไม้ 1,200 ต้น",
+            "source": "ราชกิจจานุเบกษา เล่ม 140 ตอนที่ 22",
+            "type": "financial"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ticker": "CWU",
+    "company": "ClearWater Utilities",
+    "sector": "Utilities",
+    "overallScore": 24,
+    "claims": [
+      {
+        "id": "cwu-c1",
+        "text": "บริษัทลดการสูญเสียน้ำในระบบท่อส่ง (Non-Revenue Water) ลงเหลือต่ำกว่า 15% ในปี 2023",
+        "category": "Environmental",
+        "verdict": "supported",
+        "score": 15,
+        "evidence": [
+          {
+            "description": "รายงานการประเมินโครงสร้างพื้นฐานจากหน่วยงานอิสระยืนยัน NRW อยู่ที่ 13.7% สิ้นปี 2023",
+            "source": "Third-Party Infrastructure Audit, ธันวาคม 2023",
+            "type": "report"
+          },
+          {
+            "description": "ข้อมูลปริมาณน้ำจ่ายและน้ำจดทะเบียนในงบการเงินสนับสนุนตัวเลขดังกล่าว",
+            "source": "Annual Report 2023, หน้า 56",
+            "type": "financial"
+          }
+        ]
+      },
+      {
+        "id": "cwu-c2",
+        "text": "พลังงานที่ใช้ในกระบวนการผลิตน้ำประปา 45% มาจากแหล่งพลังงานหมุนเวียน",
+        "category": "Environmental",
+        "verdict": "supported",
+        "score": 19,
+        "evidence": [
+          {
+            "description": "สัญญาซื้อขายไฟฟ้าจากพลังงานแสงอาทิตย์ (PPA) และข้อมูลการใช้พลังงานจากมิเตอร์อัจฉริยะยืนยัน 47% Renewable",
+            "source": "Energy Management Report 2023 + PPA Contract Disclosure",
+            "type": "financial"
+          }
+        ]
+      },
+      {
+        "id": "cwu-c3",
+        "text": "บริษัทไม่มีการร้องเรียนด้านคุณภาพน้ำจากลูกค้าในระดับวิกฤต (Critical) ในรอบ 2 ปีที่ผ่านมา",
+        "category": "Social",
+        "verdict": "supported",
+        "score": 12,
+        "evidence": [
+          {
+            "description": "ฐานข้อมูลการร้องเรียนของ กปภ. และ กปน. ไม่แสดงเคสระดับ Critical จาก CWU ในช่วง 2021-2023",
+            "source": "การประปานครหลวง ฐานข้อมูลสาธารณะ 2021-2023",
+            "type": "news"
+          }
+        ]
+      },
+      {
+        "id": "cwu-c4",
+        "text": "โครงการ \"น้ำสะอาดถึงชุมชน\" ขยายการเข้าถึงน้ำดื่มสะอาดให้แก่ประชาชนกว่า 50,000 คนในพื้นที่ห่างไกล",
+        "category": "Social",
+        "verdict": "supported",
+        "score": 28,
+        "evidence": [
+          {
+            "description": "รายงานโครงการ CSR แสดงจำนวนผู้รับประโยชน์ 52,400 คน ใน 14 อำเภอ พร้อมรายชื่อชุมชนครบถ้วน",
+            "source": "CSR Impact Report 2023, หน้า 12-29",
+            "type": "report"
+          }
+        ]
+      },
+      {
+        "id": "cwu-c5",
+        "text": "บริษัทเผยแพร่รายงาน ESG ตามมาตรฐาน GRI Standards ทุกปีนับตั้งแต่ปี 2019",
+        "category": "Governance",
+        "verdict": "supported",
+        "score": 10,
+        "evidence": [
+          {
+            "description": "พบรายงาน GRI-aligned ปี 2019-2023 บนเว็บไซต์บริษัทและ SET ESG Data Platform ครบถ้วน",
+            "source": "SET ESG Data Platform + CWU Corporate Website",
+            "type": "report"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ticker": "SRA",
+    "company": "SunRise Agro",
+    "sector": "Agriculture",
+    "overallScore": 47,
+    "claims": [
+      {
+        "id": "sra-c1",
+        "text": "บริษัทลดการใช้สารเคมีกำจัดศัตรูพืชลง 50% โดยหันมาใช้เกษตรอินทรีย์และชีวภาพ",
+        "category": "Environmental",
+        "verdict": "no_evidence",
+        "score": 61,
+        "evidence": [
+          {
+            "description": "รายงานระบุการลดสารเคมี 50% แต่ยอดซื้อสารเคมีในงบการเงินลดลงเพียง 11% YoY",
+            "source": "งบการเงิน 2023 หมวดต้นทุนการเกษตร + Sustainability Report 2023",
+            "type": "financial"
+          },
+          {
+            "description": "ไม่พบใบรับรองเกษตรอินทรีย์มาตรฐาน Organic Thailand หรือ EU Organic สำหรับฟาร์มหลัก",
+            "source": "กรมวิชาการเกษตร ฐานข้อมูลผู้ได้รับรอง",
+            "type": "report"
+          }
+        ]
+      },
+      {
+        "id": "sra-c2",
+        "text": "โครงการ Fair Farm ให้ราคาที่เป็นธรรมแก่เกษตรกรคู่ค้า สูงกว่าราคาตลาด 15%",
+        "category": "Social",
+        "verdict": "supported",
+        "score": 31,
+        "evidence": [
+          {
+            "description": "สัญญาซื้อขายผลผลิตกับกลุ่มเกษตรกร 340 รายแสดงราคารับซื้อเฉลี่ยสูงกว่าราคาตลาด 16.2%",
+            "source": "Farmer Partnership Report 2023 + สัญญาตัวอย่างที่ผ่านการตรวจสอบ",
+            "type": "financial"
+          }
+        ]
+      },
+      {
+        "id": "sra-c3",
+        "text": "บริษัทไม่มีส่วนเกี่ยวข้องกับการบุกรุกพื้นที่ป่าหรือที่ดินชุมชนในห่วงโซ่อุปทาน",
+        "category": "Environmental",
+        "verdict": "contradicted",
+        "score": 79,
+        "evidence": [
+          {
+            "description": "รายงานสืบสวนของ NGO พบซัพพลายเออร์รายย่อย 3 รายที่ส่งมันสำปะหลังให้ SRA มีพื้นที่ทับซ้อนป่าชุมชน",
+            "source": "Forest Transparency Initiative Report, กุมภาพันธ์ 2024",
+            "type": "news"
+          }
+        ]
+      },
+      {
+        "id": "sra-c4",
+        "text": "น้ำที่ใช้ในกระบวนการแปรรูปผลผลิตได้รับการบำบัดและปล่อยสู่สิ่งแวดล้อมตามมาตรฐาน",
+        "category": "Environmental",
+        "verdict": "supported",
+        "score": 26,
+        "evidence": [
+          {
+            "description": "ผลการตรวจสอบคุณภาพน้ำทิ้งรายไตรมาสโดยกรมควบคุมมลพิษ ผ่านมาตรฐานทุกไตรมาสในปี 2023",
+            "source": "กรมควบคุมมลพิษ รายงานผลการตรวจสอบ 2023",
+            "type": "report"
+          }
+        ]
+      },
+      {
+        "id": "sra-c5",
+        "text": "บริษัทมีแผนเพิ่มสัดส่วนผู้บริหารหญิงระดับ C-Suite เป็น 40% ภายในปี 2025",
+        "category": "Governance",
+        "verdict": "no_evidence",
+        "score": 44,
+        "evidence": [
+          {
+            "description": "ปัจจุบันสัดส่วนผู้บริหารหญิงระดับ C-Suite อยู่ที่ 22% ไม่พบแผนปฏิบัติการหรือไทม์ไลน์ที่ชัดเจน",
+            "source": "Annual Report 2023, หน้า 91 + Sustainability Report หน้า 45",
+            "type": "report"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "ticker": "GPE",
+    "company": "GreenPath Energy",
+    "sector": "Energy"
+  },
+  {
+    "ticker": "NMC",
+    "company": "NovaMine Corp",
+    "sector": "Materials"
+  },
+  {
+    "ticker": "CWU",
+    "company": "ClearWater Utilities",
+    "sector": "Utilities"
+  },
+  {
+    "ticker": "SRA",
+    "company": "SunRise Agro",
+    "sector": "Agriculture"
+  }
+]
