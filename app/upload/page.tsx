@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import type { Company } from "@/lib/mockDb";
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -9,10 +9,11 @@ const YEARS = Array.from({ length: 6 }, (_, i) => CURRENT_YEAR - i);
 
 export default function UploadPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const fileRef = useRef<HTMLInputElement>(null);
 
   const [companies, setCompanies] = useState<Company[]>([]);
-  const [ticker, setTicker] = useState("");
+  const [ticker, setTicker] = useState(searchParams.get("ticker") ?? "");
   const [year, setYear] = useState(CURRENT_YEAR - 1);
   const [file, setFile] = useState<File | null>(null);
   const [dragging, setDragging] = useState(false);

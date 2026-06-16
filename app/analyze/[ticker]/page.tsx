@@ -21,6 +21,8 @@ const SECTOR_ACCENT: Record<string, string> = {
 };
 
 type Phase = "checking" | "loading" | "result" | "error";
+type VerdictFilter = "all" | "supported" | "contradicted" | "no_evidence";
+type CategoryFilter = "all" | "Environmental" | "Social" | "Governance";
 
 export default function AnalyzePage() {
   const params = useParams();
@@ -30,18 +32,28 @@ export default function AnalyzePage() {
   const [phase, setPhase] = useState<Phase>("checking");
   const [job, setJob] = useState<Omit<Job, "result"> & { hasResult?: boolean } | null>(null);
   const [analysis, setAnalysis] = useState<CompanyAnalysis | null>(null);
+  const [companyName, setCompanyName] = useState<string>("");
   const [errorMsg, setErrorMsg] = useState("");
   const [visible, setVisible] = useState(false);
+  const [confirmReanalyze, setConfirmReanalyze] = useState(false);
+  const [verdictFilter, setVerdictFilter] = useState<VerdictFilter>("all");
+  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
   const pollRef = useRef<NodeJS.Timeout | null>(null);
 
   // ── Load cached result or trigger new analysis ───────────────────────────
   useEffect(() => {
     const init = async () => {
+      // Pre-fetch company name in parallel to show on loading screen
+      fetch(`/api/companies/${ticker}`)
+        .then((r) => r.ok ? r.json() : null)
+        .then((co) => { if (co?.company) setCompanyName(co.company); });
+
       // 1. ตรวจว่ามีผลเดิมอยู่ไหม
       const res = await fetch(`/api/analyze/${ticker}`);
       if (res.ok) {
         const data = await res.json();
         setAnalysis(data);
+        setCompanyName(data.company);
         setPhase("result");
         setTimeout(() => setVisible(true), 50);
         return;
@@ -81,10 +93,11 @@ export default function AnalyzePage() {
 
       if (jobData.status === "done") {
         stopPolling();
-        // ดึง analysis จาก API
         const anaRes = await fetch(`/api/analyze/${ticker}`);
         if (anaRes.ok) {
-          setAnalysis(await anaRes.json());
+          const data = await anaRes.json();
+          setAnalysis(data);
+          setCompanyName(data.company);
           setPhase("result");
           setTimeout(() => setVisible(true), 50);
         }
@@ -109,11 +122,19 @@ export default function AnalyzePage() {
   };
 
   const handleReanalyze = async () => {
+    if (!confirmReanalyze) {
+      setConfirmReanalyze(true);
+      // auto-reset confirm state after 4s
+      setTimeout(() => setConfirmReanalyze(false), 4000);
+      return;
+    }
+    setConfirmReanalyze(false);
     setAnalysis(null);
     setPhase("checking");
     setVisible(false);
+    setVerdictFilter("all");
+    setCategoryFilter("all");
 
-    // force new analysis
     const res = await fetch("/api/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -154,9 +175,9 @@ export default function AnalyzePage() {
   if (phase === "checking" || phase === "loading") {
     return (
       <LoadingAnalysis
-        company={analysis?.company ?? ticker}
+        company={companyName || ticker}
         ticker={ticker}
-        onComplete={() => {}} // handled by polling
+        onComplete={() => {}}
         steps={job?.steps}
         progress={job?.progress}
       />
@@ -172,6 +193,7 @@ export default function AnalyzePage() {
   }));
   const supportedCount = verdictCounts.find((v) => v.verdict === "supported")?.count ?? 0;
   const contradictedCount = verdictCounts.find((v) => v.verdict === "contradicted")?.count ?? 0;
+  const noEvidenceCount = verdictCounts.find((v) => v.verdict === "no_evidence")?.count ?? 0;
   const flaggedCount = analysis.claims.filter(
     (c) => c.verdict === "contradicted" || c.verdict === "no_evidence"
   ).length;
@@ -186,11 +208,31 @@ export default function AnalyzePage() {
   const sectorIcon = SECTOR_ICONS[analysis.sector] ?? "🏢";
   const sectorAccent = SECTOR_ACCENT[analysis.sector] ?? "from-indigo-500 to-violet-400";
 
+  // ── Filtered claims ───────────────────────────────────────────────────────
+  const filteredClaims = analysis.claims
+    .filter((c) => verdictFilter === "all" || c.verdict === verdictFilter)
+    .filter((c) => categoryFilter === "all" || c.category === categoryFilter)
+    .sort((a, b) => b.score - a.score);
+
   const statCards = [
     { label: "Claims ทั้งหมด", value: analysis.claims.length, color: "text-gray-900", sub: "รายการที่ตรวจสอบ" },
     { label: "ต้องตรวจสอบ", value: flaggedCount, color: "text-red-600", sub: "ขัดแย้ง + ไม่มีหลักฐาน" },
     { label: "สอดคล้อง", value: supportedCount, color: "text-emerald-600", sub: "มีหลักฐานยืนยัน" },
     { label: "ขัดแย้งชัดเจน", value: contradictedCount, color: "text-red-600", sub: "หลักฐานโต้แย้ง" },
+  ];
+
+  const verdictFilterOptions: { id: VerdictFilter; label: string; count: number; activeColor: string }[] = [
+    { id: "all", label: "ทั้งหมด", count: analysis.claims.length, activeColor: "bg-gray-800 text-white border-gray-800" },
+    { id: "contradicted", label: "ขัดแย้ง", count: contradictedCount, activeColor: "bg-red-600 text-white border-red-600" },
+    { id: "no_evidence", label: "ไม่มีหลักฐาน", count: noEvidenceCount, activeColor: "bg-amber-500 text-white border-amber-500" },
+    { id: "supported", label: "สอดคล้อง", count: supportedCount, activeColor: "bg-emerald-600 text-white border-emerald-600" },
+  ];
+
+  const categoryFilterOptions: { id: CategoryFilter; label: string; short: string }[] = [
+    { id: "all", label: "ทุกหมวด", short: "All" },
+    { id: "Environmental", label: "Environmental", short: "E" },
+    { id: "Social", label: "Social", short: "S" },
+    { id: "Governance", label: "Governance", short: "G" },
   ];
 
   return (
@@ -215,13 +257,32 @@ export default function AnalyzePage() {
             <span className="text-sm font-bold text-gray-900 hidden sm:inline">ESG Greenwashing Detector</span>
           </div>
           <div className="ml-auto flex items-center gap-3">
-            <button onClick={handleReanalyze}
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-              วิเคราะห์ใหม่
-            </button>
+            {/* Re-analyze: two-step confirm */}
+            {confirmReanalyze ? (
+              <div className="flex items-center gap-2 [animation:fade-in_0.15s_ease_both]">
+                <span className="text-xs text-gray-500">วิเคราะห์ใหม่ใช่ไหม?</span>
+                <button
+                  onClick={handleReanalyze}
+                  className="text-xs font-bold text-white bg-red-500 hover:bg-red-600 px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  ยืนยัน
+                </button>
+                <button
+                  onClick={() => setConfirmReanalyze(false)}
+                  className="text-xs font-semibold text-gray-500 hover:text-gray-700 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg transition-colors"
+                >
+                  ยกเลิก
+                </button>
+              </div>
+            ) : (
+              <button onClick={handleReanalyze}
+                className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-100 px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1.5">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                วิเคราะห์ใหม่
+              </button>
+            )}
             <span className="text-xs text-gray-400 tabular-nums hidden sm:inline">
               {new Date().toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" })}
             </span>
@@ -251,7 +312,7 @@ export default function AnalyzePage() {
               </div>
               <div className="flex flex-col items-start sm:items-end gap-1 flex-shrink-0">
                 <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-1">
-                  Overall Inconsistency Score
+                  Inconsistency Score
                 </p>
                 <ScoreBadge score={analysis.overallScore} size="lg" />
               </div>
@@ -279,29 +340,100 @@ export default function AnalyzePage() {
             <VerdictDonut data={verdictCounts} />
           </div>
           <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
-            <h2 className="text-sm font-bold text-gray-800">Score เฉลี่ยตามหมวด</h2>
+            <h2 className="text-sm font-bold text-gray-800">Score เฉลี่ยตามหมวด E / S / G</h2>
             <p className="text-xs text-gray-400 mt-0.5 mb-3">ยิ่งสูง = ความเสี่ยง Greenwashing มากในหมวดนั้น</p>
             <CategoryBar data={categoryStats} />
           </div>
         </div>
 
-        {/* Claims */}
+        {/* Claims section */}
         <div className="[animation:slide-up_0.4s_ease_0.24s_both]">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h2 className="text-base font-bold text-gray-900">รายการ ESG Claims</h2>
-              <p className="text-xs text-gray-400 mt-0.5">คลิกเพื่อดูหลักฐาน • เรียงตาม score สูง→ต่ำ</p>
+              <p className="text-xs text-gray-400 mt-0.5">คลิก claim เพื่อดูหลักฐาน</p>
             </div>
             <div className={`text-sm font-bold px-3 py-1.5 rounded-lg border ${scoreCfg.bg} ${scoreCfg.border} ${scoreCfg.color} flex-shrink-0`}>
               {flaggedCount}/{analysis.claims.length} flagged
             </div>
           </div>
+
+          {/* Filter bar */}
+          <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-3 mb-4 flex flex-wrap gap-2 items-center">
+            {/* Verdict filters */}
+            {verdictFilterOptions.map((f) => (
+              <button
+                key={f.id}
+                onClick={() => setVerdictFilter(f.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                  verdictFilter === f.id
+                    ? f.activeColor
+                    : "bg-gray-50 text-gray-600 border-gray-200 hover:border-gray-300"
+                }`}
+              >
+                {f.label}
+                <span className={`ml-1.5 ${verdictFilter === f.id ? "opacity-80" : "text-gray-400"}`}>
+                  {f.count}
+                </span>
+              </button>
+            ))}
+
+            {/* Divider */}
+            <div className="w-px h-5 bg-gray-200 mx-1" />
+
+            {/* Category filters */}
+            {categoryFilterOptions.map((f) => (
+              <button
+                key={f.id}
+                onClick={() => setCategoryFilter(f.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
+                  categoryFilter === f.id
+                    ? "bg-indigo-600 text-white border-indigo-600"
+                    : "bg-gray-50 text-gray-600 border-gray-200 hover:border-indigo-200"
+                }`}
+              >
+                {f.short}
+              </button>
+            ))}
+
+            {/* Active filter indicator */}
+            {(verdictFilter !== "all" || categoryFilter !== "all") && (
+              <button
+                onClick={() => { setVerdictFilter("all"); setCategoryFilter("all"); }}
+                className="ml-auto text-xs text-gray-400 hover:text-gray-600 flex items-center gap-1 transition-colors"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                ล้าง filter
+              </button>
+            )}
+          </div>
+
+          {/* Results summary when filtered */}
+          {(verdictFilter !== "all" || categoryFilter !== "all") && (
+            <p className="text-xs text-gray-400 mb-3">
+              แสดง {filteredClaims.length} จาก {analysis.claims.length} claims
+            </p>
+          )}
+
+          {/* Claims list */}
           <div className="space-y-2.5">
-            {analysis.claims
-              .sort((a, b) => b.score - a.score)
-              .map((claim, idx) => (
+            {filteredClaims.length === 0 ? (
+              <div className="text-center py-12 bg-white rounded-2xl border border-gray-200 [animation:fade-in_0.2s_ease_both]">
+                <p className="text-gray-400 text-sm font-medium">ไม่มี claim ที่ตรงกับตัวกรองที่เลือก</p>
+                <button
+                  onClick={() => { setVerdictFilter("all"); setCategoryFilter("all"); }}
+                  className="mt-3 text-xs text-indigo-600 font-semibold hover:underline"
+                >
+                  ล้าง filter ทั้งหมด
+                </button>
+              </div>
+            ) : (
+              filteredClaims.map((claim, idx) => (
                 <ClaimCard key={claim.id} claim={claim} index={idx} />
-              ))}
+              ))
+            )}
           </div>
         </div>
 

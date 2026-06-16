@@ -23,7 +23,7 @@ const CAT_COLORS: Record<string, string> = {
 
 export default function CategoryBar({ data }: CategoryBarProps) {
   return (
-    <ResponsiveContainer width="100%" height={180}>
+    <ResponsiveContainer width="100%" height={220}>
       <BarChart data={data} barSize={36} margin={{ top: 4, right: 4, bottom: 4, left: -20 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
         <XAxis

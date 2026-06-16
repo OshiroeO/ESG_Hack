@@ -170,9 +170,22 @@ export default function LoadingAnalysis({
           })}
         </div>
 
-        <p className="text-center text-xs text-slate-600 mt-8">
+        <p className="text-center text-xs text-slate-500 mt-8">
           ระบบใช้ข้อมูลจากรายงานการเงิน รายงานความยั่งยืน และแหล่งข่าวอิสระ
         </p>
+
+        {/* Back link */}
+        <div className="flex justify-center mt-6">
+          <a
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-300 transition-colors"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            กลับหน้าหลัก
+          </a>
+        </div>
       </div>
     </div>
   );
